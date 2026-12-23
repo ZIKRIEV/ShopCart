@@ -21,4 +21,40 @@ public class Catalog
     {
         return products;
     }
+    public bool ChangePrice(int id, decimal price)
+    {
+        foreach (Product p in products)
+        {
+            if (p.Id == id && price > 0)
+            {
+                p.Price = price;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public bool ChangeName(int id, string name)
+    {
+        foreach (Product p in products)
+        {
+            if (p.Id == id && !string.IsNullOrWhiteSpace(name))
+            {
+                p.Name = name;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public bool DeleteProduct(int id)
+    {
+        Product? product = products.Find(p => p.Id == id);
+
+        if (product == null)
+            return false;
+
+        products.Remove(product);
+        return true;
+    }
 }
